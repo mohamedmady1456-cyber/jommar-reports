@@ -5,66 +5,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>جمار للتمور | Jommar Dates</title>
     <link rel="stylesheet" href="style.css">
-    
+
+    <!-- تعديلات اللابتوب والشاشات الكبيرة: المربعات تحت الكتابة بدون تداخل -->
+    <style>
+        @media (min-width: 601px) {
+            .hero {
+                display: flex !important;
+                flex-direction: column;
+            }
+
+            .hero-content {
+                padding-top: 10px;
+                padding-bottom: 20px;
+            }
+
+            .hero-cards {
+                position: relative !important;
+                bottom: auto !important;
+                left: auto !important;
+                transform: none !important;
+                width: 90%;
+                margin: auto auto 60px !important;
+                animation-name: cinematic-cards-mobile !important;
+                z-index: 20;
+            }
+        }
+
+        /* شاشات اللابتوب القصيرة: تصغير الكتابة شوي */
+        @media (min-width: 601px) and (max-height: 850px) {
+            .hero-content h1 {
+                font-size: 46px;
+                margin: 8px 0;
+            }
+
+            .description {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+
+            .navbar {
+                padding-top: 15px;
+                padding-bottom: 5px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <main class="hero"> 
+    <main class="hero">
 
-      <div class="clock-widget" dir="rtl">
-  <div class="clock-time" id="clockTime">--:--:--</div>
-  <div class="clock-divider"></div>
-  <div class="clock-date" id="clockDate">--</div>
-  <div class="clock-hijri" id="clockHijri"></div>
-</div>
-
+        <div class="clock-widget" dir="rtl">
+            <div class="clock-time" id="clockTime">--:--:--</div>
+            <div class="clock-divider"></div>
+            <div class="clock-date" id="clockDate">--</div>
+            <div class="clock-hijri" id="clockHijri"></div>
+        </div>
 
         <header class="navbar">
-
-        <div class="logo"><img src="logo.png" alt="جمار" height="110"></div>
-
-<div class="hero-cards">
-    <a href="Daily.html" class="hero-card">
-        <span class="hc-icon">🧭</span>
-        <span class="hc-title">المتابعة اليومي للفروع</span>
-    </a>
-    <a href="sales.html" class="hero-card">
-        <span class="hc-icon">📈</span>
-        <span class="hc-title">المبيعات</span>
-    </a>
-    <a href="inventory.html" class="hero-card">
-        <span class="hc-icon">📦</span>
-        <span class="hc-title">المخزون</span>
-    </a>
-    <a href="finance.html" class="hero-card">
-        <span class="hc-icon">💰</span>
-        <span class="hc-title">التقارير المالية</span>
-    </a>
-    <a href="Purchases.html" class="hero-card">
-        <span class="hc-icon">🛒</span>
-        <span class="hc-title">المشتريات</span>
-    </a>
-    <a href="اغلاق اليومي للفروع.html" class="hero-card">
-        <span class="hc-icon">🏬</span>
-        <span class="hc-title">اغلاق مبيعات يومي</span>
-    </a>
-    <a href="الاغلاق الشهري للرواتب.html" class="hero-card">
-        <span class="hc-icon">🧾</span>
-        <span class="hc-title">اغلاق رواتب شهري</span>
-    </a>
-    </a>
-    <a href="ختم و توقيع.html" class="hero-card">
-        <span class="hc-icon">🧾</span>
-        <span class="hc-title">ختم و توقيع</span>
-    </a>
-    <a href="Invoice & Packing List.html" class="hero-card">
-        <span class="hc-icon">🚢</span>
-        <span class="hc-title">Invoice & Packing list</span>
-    </a>
-</div>
-
-
+            <div class="logo"><img src="logo.png" alt="جمار" height="110"></div>
 
             <a class="contact-btn signature" href="#" aria-label="ACC : Mohamed Mady">
                 <span class="signature-mark">ACC</span>
@@ -82,9 +81,47 @@
                 نقدم لكم أجود أنواع التمور السعودية
                 بجودة أصيلة ومذاق لا يُنسى
             </p>
-
-            <a href="#" class="main-btn">تقارير جمار ←</a>
         </section>
+
+        <!-- المربعات: بعد الكتابة، وخارج الهيدر -->
+        <div class="hero-cards">
+            <a href="Daily.html" class="hero-card">
+                <span class="hc-icon">🧭</span>
+                <span class="hc-title">المتابعة اليومية للفروع</span>
+            </a>
+            <a href="sales.html" class="hero-card">
+                <span class="hc-icon">📈</span>
+                <span class="hc-title">المبيعات</span>
+            </a>
+            <a href="inventory.html" class="hero-card">
+                <span class="hc-icon">📦</span>
+                <span class="hc-title">المخزون</span>
+            </a>
+            <a href="finance.html" class="hero-card">
+                <span class="hc-icon">💰</span>
+                <span class="hc-title">التقارير المالية</span>
+            </a>
+            <a href="Purchases.html" class="hero-card">
+                <span class="hc-icon">🛒</span>
+                <span class="hc-title">المشتريات</span>
+            </a>
+            <a href="اغلاق اليومي للفروع.html" class="hero-card">
+                <span class="hc-icon">🏬</span>
+                <span class="hc-title">اغلاق مبيعات يومي</span>
+            </a>
+            <a href="الاغلاق الشهري للرواتب.html" class="hero-card">
+                <span class="hc-icon">🧾</span>
+                <span class="hc-title">اغلاق رواتب شهري</span>
+            </a>
+            <a href="ختم و توقيع.html" class="hero-card">
+                <span class="hc-icon">🧾</span>
+                <span class="hc-title">ختم و توقيع</span>
+            </a>
+            <a href="Invoice & Packing List.html" class="hero-card">
+                <span class="hc-icon">🚢</span>
+                <span class="hc-title">Invoice & Packing list</span>
+            </a>
+        </div>
 
     </main>
 

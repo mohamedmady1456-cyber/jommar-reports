@@ -578,26 +578,3 @@ body {
     }
 }
 
-/* اللابتوب: شاشة قصيرة */
-@media (min-width: 601px) and (max-height: 850px) {
-    .hero-content {
-        margin-top: -50px;         /* يرفع الكتابة لفوق */
-        padding-top: 20px;
-        padding-bottom: 0;
-    }
-
-    .hero-content h1 {
-        font-size: 48px;
-        margin: 8px 0;
-    }
-
-    .description {
-        font-size: 15px;
-        line-height: 1.7;
-    }
-
-    .main-btn {
-        margin-top: 10px;
-        padding: 12px 22px;
-    }
-}
