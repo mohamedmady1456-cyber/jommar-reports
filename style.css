@@ -561,3 +561,43 @@ body {
     right: auto !important;
     z-index: 1001;
 }
+/* ===== شاشات اللابتوب: ارفع الكتابة وخلي المربعات قابلة للضغط ===== */
+
+/* المربعات دايماً فوق الكتابة (كل الشاشات الكبيرة) */
+@media (min-width: 601px) {
+    .hero-cards {
+        z-index: 20;
+    }
+
+    .hero-content {
+        pointer-events: none;      /* الكتابة ما تمنع الضغط */
+    }
+
+    .hero-content .main-btn {
+        pointer-events: auto;      /* زر تقارير جمار يظل يشتغل */
+    }
+}
+
+/* اللابتوب: شاشة قصيرة */
+@media (min-width: 601px) and (max-height: 850px) {
+    .hero-content {
+        margin-top: -50px;         /* يرفع الكتابة لفوق */
+        padding-top: 20px;
+        padding-bottom: 0;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+        margin: 8px 0;
+    }
+
+    .description {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .main-btn {
+        margin-top: 10px;
+        padding: 12px 22px;
+    }
+}
