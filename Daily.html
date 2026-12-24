@@ -121,6 +121,7 @@
   const REPORT_URL = "https://app.powerbi.com/view?r=eyJrIjoiYWQ0ZTZjMmEtMGQzMC00YzQ5LTk1MjYtMjNjMGQwOTc2Njg1IiwidCI6IjlkZjZjN2Q4LTk4YzktNDliYS05NmZkLTBhNzIzMjVhZGMwYSJ9";
   const TITLE      = "تقرير متابعة الفروع يومي";
   const HIDE_BAR   = 60;
+  const REFRESH_SECONDS = 300; // التحديث التلقائي بالثواني (300 = 5 دقايق)
 
   // =========================
 
@@ -133,6 +134,28 @@
 
   iframe.style.height =
     "calc(100% + " + HIDE_BAR + "px)";
+
+  // ====== التحديث التلقائي ======
+
+  let lastLoad = Date.now();
+
+  iframe.addEventListener("load", function () {
+    lastLoad = Date.now();
+  });
+
+  function reloadReport() {
+    iframe.src = REPORT_URL;
+  }
+
+  // تحديث كل فترة
+  setInterval(reloadReport, REFRESH_SECONDS * 1000);
+
+  // تحديث عند الرجوع للصفحة لو عدّت المدة
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && Date.now() - lastLoad > REFRESH_SECONDS * 1000) {
+      reloadReport();
+    }
+  });
 
 </script>
 
